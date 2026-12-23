@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F·R·I·D·A·Y — Fast, Reliable Innovation Designed Around You</title>
+  <meta name="description" content="F·R·I·D·A·Y — Fast, Reliable Innovation Designed Around You. A four-member hackathon team building reliable, fast software under pressure." />
+  <link rel="icon" type="image/jpeg" href="assets/friday-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Michroma&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-spotlight" aria-hidden="true"></div>
+
+  <main>
+    <!-- FULL-WIDTH HERO LOGO -->
+    <section class="hero">
+      <div class="logo-stage">
+        <img
+          src="assets/friday-logo.jpg"
+          alt="F·R·I·D·A·Y — Fast, Reliable Innovation Designed Around You"
+          class="hero-logo-img"
+        />
+      </div>
+
+      <h1 class="sr-only">F·R·I·D·A·Y — Fast, Reliable Innovation Designed Around You</h1>
+
+      <div class="container hero-below">
+        <div class="hero-actions">
+          <a href="#team" class="btn btn-primary">Meet Our Team</a>
+          <a href="#origin" class="btn btn-ghost">Our Story &amp; Motto</a>
+        </div>
+
+        <div class="hero-metrics" aria-label="Team specifications">
+          <div class="metric">
+            <span class="metric-value">04</span>
+            <span class="metric-label">Core Builders</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric-value">24–48H</span>
+            <span class="metric-label">Build Window</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">Shipped Front-to-Back</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORIGIN & MOTTO -->
+    <section class="section" id="origin">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 // Identity</span>
+          <h2 class="section-title">Built on speed, precision, and intent</h2>
+        </div>
+
+        <div class="identity-grid">
+          <article class="hud-card identity-card">
+            <div class="corner-ticks" aria-hidden="true"></div>
+            <div class="card-meta">
+              <span class="meta-code">LOG.01</span>
+              <span class="meta-tag">HOW IT STARTED</span>
+            </div>
+            <h3>The origin of F·R·I·D·A·Y</h3>
+            <p id="teamOrigin"></p>
+          </article>
+
+          <article class="hud-card identity-card">
+            <div class="corner-ticks" aria-hidden="true"></div>
+            <div class="card-meta">
+              <span class="meta-code">LOG.02</span>
+              <span class="meta-tag">OUR MOTTO</span>
+            </div>
+            <h3 class="motto-quote" id="teamMottoHeadline"></h3>
+            <p id="teamMottoBody"></p>
+          </article>
+        </div>
+
+        <div class="acronym-strip" aria-label="Acronym breakdown">
+          <div class="acronym-item"><span class="acronym-letter">F</span><span>Fast</span></div>
+          <div class="acronym-item"><span class="acronym-letter">R</span><span>Reliable</span></div>
+          <div class="acronym-item"><span class="acronym-letter">I</span><span>Innovation</span></div>
+          <div class="acronym-item"><span class="acronym-letter">D</span><span>Designed</span></div>
+          <div class="acronym-item"><span class="acronym-letter">A</span><span>Around</span></div>
+          <div class="acronym-item"><span class="acronym-letter">Y</span><span>You</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR TEAM -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-head row-head">
+          <div>
+            <span class="eyebrow">02 // Our Team</span>
+            <h2 class="section-title">The four units behind F·R·I·D·A·Y</h2>
+          </div>
+          <p class="section-desc">Each member operates independently and ships together—connect directly via GitHub, Instagram, or Gmail.</p>
+        </div>
+
+        <div class="team-grid" id="teamGrid" aria-live="polite">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK / BUILDS -->
+    <section class="section" id="builds">
+      <div class="container">
+        <div class="section-head row-head">
+          <div>
+            <span class="eyebrow">03 // Protocol</span>
+            <h2 class="section-title">Execution under the clock</h2>
+          </div>
+          <p class="section-desc">How we take a blank repository to a live, judge-ready demo in a single weekend.</p>
+        </div>
+
+        <div class="protocol-grid" id="protocolGrid">
+          <!-- Rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="hud-card contact-panel">
+          <div class="corner-ticks" aria-hidden="true"></div>
+          <div class="contact-head">
+            <div>
+              <span class="eyebrow">04 // Comms</span>
+              <h2 class="section-title">Connect with the squad</h2>
+              <p class="section-desc">Grab every member's Gmail in one click for hackathon registrations, collabs, or invites.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="copyAllBtn">Copy All Emails</button>
+          </div>
+
+          <div class="comms-grid" id="commsGrid">
+            <!-- Rendered by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-row">
+        <span class="footer-logo-ring" aria-hidden="true">
+          <img src="assets/friday-logo.jpg" alt="" />
+        </span>
+        <div class="footer-brand-block">
+          <span class="brand-text">F·R·I·D·A·Y</span>
+          <span class="footer-tagline">Fast, Reliable Innovation Designed Around You</span>
+        </div>
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+      <p class="footer-copy">© <span id="year"></span> F·R·I·D·A·Y. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxName" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close full photo" data-lightbox-close>&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span id="lightboxName"></span>
+        <span id="lightboxRole" class="lightbox-role"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
