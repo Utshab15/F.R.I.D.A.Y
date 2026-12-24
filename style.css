@@ -34,10 +34,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Smooth scrolling only on desktop fine pointers so mobile touch stays silky native */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+/* Smooth anchor/programmatic scrolling everywhere (native touch drag is unaffected);
+   skipped entirely for reduced-motion users */
+@media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
   }
 }
 
@@ -997,10 +999,14 @@ main,
   }
 }
 
-/* Spacious, breathable mobile layout */
+/* Compact mobile layout — tighter spacing, still >=40px touch targets */
 @media (max-width: 640px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
   .hero {
-    padding-bottom: 3rem;
+    padding-bottom: 2rem;
   }
 
   .hero-logo-img {
@@ -1010,14 +1016,14 @@ main,
   }
 
   .hero-below {
-    margin-top: 1.75rem;
+    margin-top: 1.25rem;
   }
 
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
-    margin-bottom: 2rem;
+    gap: 0.65rem;
+    margin-bottom: 1.35rem;
   }
 
   .hero-actions .btn,
@@ -1026,7 +1032,7 @@ main,
   }
 
   .hero-metrics {
-    padding: 1.2rem 0.75rem;
+    padding: 0.95rem 0.6rem;
     gap: 0.5rem 0.6rem;
   }
 
@@ -1034,22 +1040,49 @@ main,
     height: 30px;
   }
 
+  /* Small DOM: skip content-visibility on phones to avoid scrollbar-size jumps
+     while scrolling past not-yet-rendered sections */
   .section {
-    padding: 3.5rem 0;
+    padding: 2.5rem 0;
+    content-visibility: visible;
   }
 
   .section-head {
-    margin-bottom: 1.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .identity-grid,
+  .protocol-grid,
+  .team-grid {
+    gap: 1rem;
+  }
+
+  .identity-card,
+  .protocol-card {
+    padding: 1.25rem;
+  }
+
+  .card-meta {
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.9rem;
   }
 
   .acronym-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 0.6rem;
+  }
+
+  .acronym-item {
+    padding: 0.65rem 0.75rem;
   }
 
   .member-card {
-    padding: 1.5rem 1.3rem;
-    gap: 1.25rem;
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+  }
+
+  .member-head {
+    padding-bottom: 0.6rem;
   }
 
   .member-profile {
@@ -1085,22 +1118,30 @@ main,
   }
 
   .contact-panel {
-    padding: 1.6rem 1.25rem;
+    padding: 1.25rem 1rem;
   }
 
   .contact-head {
-    margin-bottom: 1.5rem;
-    gap: 1.25rem;
+    margin-bottom: 1.1rem;
+    gap: 1rem;
+  }
+
+  .comms-grid {
+    gap: 0.65rem;
+  }
+
+  .comms-item {
+    padding: 0.8rem 0.85rem;
   }
 
   .site-footer {
-    padding: 2.25rem 0 calc(2.5rem + env(safe-area-inset-bottom));
+    padding: 1.6rem 0 calc(1.8rem + env(safe-area-inset-bottom));
   }
 
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.35rem;
+    gap: 1rem;
   }
 
   .footer-links {
