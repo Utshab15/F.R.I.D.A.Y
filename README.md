@@ -7,9 +7,9 @@ A responsive, zero-dependency frontend website built around the monochrome graph
 ## Structure
 
 - `index.html` — Page layout (Hero with logo, Origin & Motto, Acronym breakdown, Our Team, Execution Protocol, Comms)
-- `style.css` — Theme tokens sampled from the logo, geometric display typography (`Michroma` / `Syncopate`), responsive grid, and HUD corner-tick styling
+- `style.css` — Theme tokens sampled from the logo, geometric display typography (`Michroma`), responsive grid, and HUD corner-tick styling
 - `script.js` — Team data, member cards, protocol steps, clipboard copy actions, and automatic GitHub avatars with initials fallback
-- `assets/friday-logo.jpg` — Official F·R·I·D·A·Y logo used in the hero, navbar badge, and favicon
+- `assets/friday-logo.jpg` — Official F·R·I·D·A·Y logo used in the hero, footer badge, and favicon
 
 ## Open Locally
 

@@ -36,7 +36,7 @@ const TEAM_MEMBERS = [
     instagramUrl: 'https://www.instagram.com/a_sheeeeesh',
   },
   {
-    name: 'Ankiit Karki',
+    name: 'Ankit Karki',
     role: 'Team Member // Core Builder',
     bio: 'Builder on Team F·R·I·D·A·Y focused on solving tough problems cleanly and shipping dependable features under pressure.',
     email: 'anx1754@gmail.com',
@@ -227,8 +227,11 @@ function renderTeam() {
             <img
               src="${escapeHtml(avatarUrl)}"
               alt="${escapeHtml(member.name)}'s profile photo"
+              width="78"
+              height="78"
               style="object-position: ${escapeHtml(member.photoPosition || '50% 50%')};"
               loading="lazy"
+              decoding="async"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
             />
             <span class="avatar-fallback" aria-hidden="true">${escapeHtml(initials)}</span>
@@ -375,31 +378,23 @@ function bindEvents() {
     copyAllBtn.addEventListener('click', () => copyText(allEmails, 'Copied all 4 team emails'));
   }
 
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(open));
-    });
-
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
   const spotlight = document.querySelector('.bg-spotlight');
-  if (spotlight && window.matchMedia('(pointer: fine)').matches) {
+  if (spotlight && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let rafId = 0;
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight * 0.28;
+
     window.addEventListener(
       'pointermove',
       (event) => {
-        const x = (event.clientX / window.innerWidth) * 100;
-        const y = (event.clientY / window.innerHeight) * 100;
-        spotlight.style.setProperty('--mx', `${x.toFixed(2)}%`);
-        spotlight.style.setProperty('--my', `${y.toFixed(2)}%`);
+        targetX = event.clientX;
+        targetY = event.clientY;
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            spotlight.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+            rafId = 0;
+          });
+        }
       },
       { passive: true }
     );
